@@ -1146,16 +1146,19 @@ async function abrirParabens(li){
   try { parabensCache = parabensCache || (await servidor('parabens')).lista; }
   catch(e){ caixa.textContent = e.message; parabensCache = null; return; }
   const nome = li.dataset.nome, pessoa = parabensCache.find(p => norm(p.nome) === norm(nome));
-  if (!pessoa || !pessoa.telefone) { caixa.textContent = 'Telefone não encontrado no cadastro de dizimistas.'; return; }
+  if (!pessoa || !pessoa.telefone) { caixa.textContent = pessoa ? 'Sem celular no cadastro de dizimistas (só telefone fixo ou em branco).' : 'Telefone não encontrado no cadastro de dizimistas.'; return; }
+  const cels = pessoa.telefones && pessoa.telefones.length ? pessoa.telefones : [pessoa.telefone];
+  const mostraCel = t => `(${t.slice(2,4)}) ${t.slice(4,9)}-${t.slice(9)}`;
   const primeiro = nome.split(' ')[0];
   const textos = (sessao.papel === 'padre' ? PARABENS_PADRE : PARABENS_EQUIPE).map(t => t.replace(/\{nome\}/g, primeiro));
   let n = Math.floor(Math.random() * textos.length);
   caixa.innerHTML = `<textarea class="campo" rows="8" aria-label="Mensagem de parabéns">${esc(textos[n])}</textarea>
     <div class="parabens-acoes"><button class="link" type="button">Outra sugestão ↻</button><span class="pequeno">Você pode mudar o texto antes de enviar.</span></div>
-    <button class="btn zap" type="button">${ICONE_ZAP} Enviar parabéns para ${esc(primeiro)}</button>`;
+    ${cels.length > 1 ? '<p class="pequeno" style="margin:0 0 8px">Há 2 celulares no cadastro. Se um não abrir a conversa, tente o outro.</p>' : ''}
+    ${cels.map(t => `<button class="btn zap" type="button" data-tel="${t}" style="margin-bottom:8px">${ICONE_ZAP} ${cels.length > 1 ? 'Enviar para ' + mostraCel(t) : 'Enviar parabéns para ' + esc(primeiro)}</button>`).join('')}`;
   const ta = caixa.querySelector('textarea');
   caixa.querySelector('.link').onclick = () => { n = (n + 1) % textos.length; ta.value = textos[n]; };
-  caixa.querySelector('.zap').onclick = () => window.open(`https://wa.me/${pessoa.telefone}?text=${encodeURIComponent(ta.value.trim())}`, '_blank', 'noopener');
+  caixa.querySelectorAll('.zap').forEach(z => z.onclick = () => window.open(`https://wa.me/${z.dataset.tel}?text=${encodeURIComponent(ta.value.trim())}`, '_blank', 'noopener'));
 }
 
 // instalar o app (Android: janela do próprio Chrome; iPhone: passo a passo do Safari)
