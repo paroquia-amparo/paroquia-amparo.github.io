@@ -799,6 +799,7 @@ async function servidor(acao, dados={}){
 
 // ---------- sessão (PIN) ----------
 let sessao = ler('sessao', {pin:'', papel:''});
+guardar('aniversariantes', null); // apaga a lista que versões antigas guardavam no aparelho (LGPD)
 const NOME_PAPEL = {padre: 'Padre', dizimo: 'Pastoral do Dízimo', pascom: 'Pascom', master: 'Master'};
 const ehDizimo = () => ['dizimo','padre','master'].includes(sessao.papel);
 function atualizarNav(){
@@ -984,12 +985,11 @@ async function telaInicio(){
     salvar.disabled = false;
   };
 
-  // aniversariantes do mês (guardados no aparelho para abrir rápido)
-  desenhaAniv(ler('aniversariantes', null));
+  // aniversariantes do mês: só com login do Padre, do Dízimo ou Master (LGPD, 19/12/2026); nada fica guardado no aparelho
+  if (ehDizimo()) servidor('anivMes').then(j => { if (ehDizimo()) desenhaAniv(j.aniversariantes); }).catch(() => {});
   // inspiração atual do servidor
   servidorGet('inicio').then(j => {
     if (!j.ok) return; guardar('inspiracao', j.inspiracao || '');
-    if (j.aniversariantes) { guardar('aniversariantes', j.aniversariantes); desenhaAniv(j.aniversariantes); }
     if (j.avisos) { guardar('avisosPascom', j.avisos); desenhaAvisosPascom(j.avisos); }
     if (j.popups) { guardar('popups', j.popups); mostrarPopups(); }
     if (j.horarios) { guardar('horarios', j.horarios); desenhaHorarios(j.horarios); proximaMissa(j.horarios); }
@@ -1100,6 +1100,7 @@ function horariosHtml(lista, so){
 
 function desenhaAniv(a){
   const el = $('#aniv'); if (!el) return;
+  if (!ehDizimo()) { el.hidden = true; el.innerHTML = ''; return; }
   const h = hoje();
   if (!a || !a.lista || !a.lista.length || a.mes !== h.getMonth()+1) { el.hidden = true; return; }
   const dHoje = h.getDate(), todos = a.lista;
