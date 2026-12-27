@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://liturgia.up.railway.app https://*.wikipedia.org; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B2F6B">
 <meta name="mobile-web-app-capable" content="yes">
@@ -417,6 +419,23 @@ body:has(.baixar-app:not([hidden])) .tela{padding-bottom:90px}
 .pergaminho-campo{font-family:var(--disp);font-style:italic;font-size:20px;background:linear-gradient(180deg,#f6e8c4,#ead3a0);border:1.5px solid #c9a868;color:#3b2a12;min-height:110px}
 
 /* bazar e vitrine */
+.regras{padding:22px 20px 20px}
+.regras h2{font-family:var(--disp);font-size:30px;line-height:1.1;color:var(--azul);margin:0}
+.regras .intro{margin:8px 0 0;color:var(--mudo)}
+.regras ol{list-style:none;margin:14px 0 0;padding:0}
+.regras li{display:grid;grid-template-columns:34px 1fr;gap:0 8px;padding:16px 0;border-top:1px solid rgba(28,74,147,.14)}
+.regras li>i{font:700 32px/1 var(--disp);color:var(--ouro);font-variant-numeric:lining-nums;font-style:normal}
+.regras h3{font-family:var(--disp);font-size:23px;line-height:1.15;color:var(--azul);margin:2px 0 6px}
+.regras li p{margin:0;font-size:16px;line-height:1.55}
+.regras .fim{border-top:1px solid rgba(28,74,147,.14);padding-top:16px}
+.regras .fim h3{margin-bottom:8px}
+.regras .fim p{margin:0 0 8px;font-size:16px;line-height:1.55;color:var(--mudo)}
+.regras .fim .lema{font:italic 600 21px/1.25 var(--disp);color:var(--azul);margin:14px 0 0}
+.ver-regras{display:block;margin:12px auto 0;padding:9px 16px;font-size:15px}
+.anuncio .arte{width:100%;max-height:200px;object-fit:contain;border-radius:12px;background:rgba(255,255,255,.6);margin-bottom:6px}
+.arte-eq{width:120px;max-height:120px;object-fit:contain;border-radius:10px;background:#fff;margin-bottom:6px}
+.arte-previa{display:flex;align-items:center;gap:12px}
+.arte-previa img{width:96px;height:96px;object-fit:contain;border-radius:12px;background:#fff}
 .vitrine-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
 .peca{background:var(--papel);border-radius:18px;overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column}
 .peca img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--azulbg);display:block}
@@ -524,6 +543,18 @@ body{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
 .nav button:active{transform:scale(.95)}
 .baixar-app,.fab-sugestao{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
 .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+
+/* ===== azul do manto de Nossa Senhora de Fátima (pedido do Ramon, 24/11/2026): mais claro que o azul-mariano ===== */
+:root{--azul:#2C68B0; --azul2:#4A8BD4; --azulbg:#E4EEFA}
+body .topo{background:rgba(58,123,200,.86)}
+body .inspira{background:linear-gradient(155deg,rgba(46,108,184,.86) 0%,rgba(74,139,212,.78) 60%,rgba(111,168,224,.72) 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 24px 44px -16px rgba(44,104,176,.55)}
+.inspira blockquote{text-shadow:0 1px 3px rgba(20,50,100,.35)}
+body .grande.pastoral,body .grande.diz-pix,body .cap-topo{background:linear-gradient(150deg,rgba(46,108,184,.88),rgba(74,139,212,.80))}
+body .btn,body .nav button[aria-current="page"],body .abas button[aria-selected="true"],body .chips button[aria-pressed="true"],body .dias button[aria-current="true"],
+body .anos button[aria-pressed="true"],body .meses button[aria-pressed="true"],body .lat-itens button[aria-current="page"] i{background:linear-gradient(180deg,#5A97DC,#2C68B0)}
+body .btn.ouro{background:linear-gradient(180deg,#D6A537,var(--ouroE))}
+body .btn.claro{background:rgba(255,255,255,.75);color:var(--azul)}
+body .btn.zap{background:#25D366}
 
 /* textos soltos sobre a imagem de fundo ganham um fundo de vidro para serem lidos (24/11/2026) */
 .tela > h2.titulo-sec,.tela > .lista ~ h2.titulo-sec,#corpoOr > h2.titulo-sec{display:inline-block;background:var(--vidro-forte);-webkit-backdrop-filter:var(--desfoque);backdrop-filter:var(--desfoque);
@@ -791,14 +822,26 @@ async function servidorGet(acao){
 }
 async function servidor(acao, dados={}){
   if (!temServidor()) throw new Error('Servidor ainda não configurado');
-  const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({acao, pin: sessao.pin, ...dados})});
+  // 27/12/2026: depois do login o app guarda só a SESSÃO (token) e não o PIN; o PIN vai só no 'entrar'
+  const cred = sessao.token ? {token: sessao.token} : {pin: sessao.pin};
+  // identificação aleatória deste aparelho: o servidor conta os PINs errados por aparelho (não identifica a pessoa)
+  let aparelho = ler('aparelho', ''); if (!aparelho) { aparelho = [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2,'0')).join(''); guardar('aparelho', aparelho); }
+  const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({acao, ...cred, aparelho, ...dados})});
   const j = await r.json();
-  if (!j.ok) throw new Error(j.erro || 'Erro');
+  if (!j.ok) {
+    if (sessao.token && /sessão expirou/i.test(j.erro || '')) { sessao = {pin:'', papel:''}; guardar('sessao', sessao); atualizarNav(); }
+    throw new Error(j.erro || 'Erro');
+  }
   return j;
 }
 
 // ---------- sessão (PIN) ----------
 let sessao = ler('sessao', {pin:'', papel:''});
+const sessaoDe = (pin, j) => j.token ? {token: j.token, papel: j.papel} : {pin, papel: j.papel};
+// quem entrou numa versão antiga tem o PIN guardado no aparelho: troca por uma sessão e apaga o PIN (só se o servidor já for o novo)
+if (sessao.pin && !sessao.token && sessao.papel && temServidor()) servidor('entrar').then(j => {
+  if (j.token) { sessao = {token: j.token, papel: j.papel}; guardar('sessao', sessao); }
+}).catch(e => { if (/PIN incorreto/i.test(e.message)) { sessao = {pin:'', papel:''}; guardar('sessao', sessao); atualizarNav(); } });
 guardar('aniversariantes', null); // apaga a lista que versões antigas guardavam no aparelho (LGPD)
 const NOME_PAPEL = {padre: 'Padre', dizimo: 'Pastoral do Dízimo', pascom: 'Pascom', master: 'Master'};
 const ehDizimo = () => ['dizimo','padre','master'].includes(sessao.papel);
@@ -816,7 +859,7 @@ async function carregar(nome){
 
 // ---------- rotas ----------
 const rotas = {inicio:telaInicio, dizimo:telaDizimo, devocionarios:telaDevocionarios, oracoes:telaOracoes, oracao:telaOracao, evangelho:telaEvangelho, santo:telaSanto, novenas:telaNovenas, novena:telaNovena, biblia:telaBiblia, pastoral:telaPastoral,
-  velas:telaVelas, tercos:telaTercos, confissao:telaConfissao, bazar:telaBazar, vitrine:telaVitrine, missas:telaMissas, evento:telaEvento, eventos:telaEventos};
+  velas:telaVelas, tercos:telaTercos, confissao:telaConfissao, bazar:telaBazar, vitrine:telaVitrine, regras:telaRegras, missas:telaMissas, evento:telaEvento, eventos:telaEventos};
 function ir(h){ location.hash = h; }
 function rota(){
   const [nome, ...args] = (location.hash.slice(1) || 'inicio').split('/').map(decodeURIComponent);
@@ -973,10 +1016,10 @@ async function telaInicio(){
   if (f) f.onsubmit = async ev => {
     ev.preventDefault(); const pin = $('#pin').value.trim(); if (!pin) return;
     $('#pinMsg').textContent = 'Conferindo…';
-    try { sessao = {pin}; const j = await servidor('entrar'); sessao = {pin, papel:j.papel}; guardar('sessao', sessao); atualizarNav(); toast(j.papel === 'padre' ? 'Bem-vindo, Padre!' : 'Bem-vindo(a), ' + NOME_PAPEL[j.papel] + '!'); telaInicio(); }
+    try { sessao = {pin}; const j = await servidor('entrar'); sessao = sessaoDe(pin, j); guardar('sessao', sessao); atualizarNav(); toast(j.papel === 'padre' ? 'Bem-vindo, Padre!' : 'Bem-vindo(a), ' + NOME_PAPEL[j.papel] + '!'); telaInicio(); }
     catch(e){ sessao = {pin:'',papel:''}; $('#pinMsg').textContent = e.message; }
   };
-  const s = $('#sair'); if (s) s.onclick = () => { sessao = {pin:'',papel:''}; guardar('sessao', sessao); atualizarNav(); telaInicio(); };
+  const s = $('#sair'); if (s) s.onclick = () => { if (sessao.token) servidor('sair').catch(() => {}); sessao = {pin:'',papel:''}; guardar('sessao', sessao); atualizarNav(); telaInicio(); };
   const salvar = $('#inspSalvar');
   if (salvar) salvar.onclick = async () => {
     const texto = $('#inspNova').value.trim(); salvar.disabled = true; $('#inspMsg').textContent = 'Publicando…';
@@ -1177,6 +1220,14 @@ function mostrarInstalar(){
   };
 }
 mostrarInstalar();
+// 27/12/2026: contador anônimo (pedido do Ramon): um aviso por aparelho por dia; nada de nome ou telefone
+(function contarAcesso(){ try {
+  let id = ler('aparelho', ''); if (!/^[a-f0-9]{16}$/.test(id)) { const b = new Uint8Array(8); crypto.getRandomValues(b); id = [...b].map(x => x.toString(16).padStart(2, '0')).join(''); guardar('aparelho', id); }
+  const inst = jaInstalado(), hoje = new Date().toLocaleDateString('sv-SE', {timeZone: 'America/Sao_Paulo'}), marca = hoje + (inst ? 'i' : '');
+  if (ler('contado', '') === marca) return;
+  const ua = navigator.userAgent, sistema = /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) ? 'iphone' : 'computador';
+  setTimeout(() => servidor('contar', {aparelho: id, instalado: inst, sistema}).then(() => guardar('contado', marca)).catch(() => {}), 2500);
+} catch(e){} })();
 
 // avisos do 2º domingo do mês: Adoração do Dizimista (7h) e Domingo do Quilo — aparecem de segunda a domingo dessa semana
 const LINK_APP = 'https://paroquia-amparo.github.io/';
@@ -1539,7 +1590,7 @@ function listaMeses(sel){ // [{m, a}] → "outubro e novembro de 2026"
 }
 let qrLib = null;
 const carregarQR = () => qrLib || (qrLib = new Promise((ok, erro) => { const s = document.createElement('script');
-  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; s.onload = ok; s.onerror = erro; document.head.appendChild(s); }));
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; s.integrity = 'sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA=='; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = erro; document.head.appendChild(s); }));
 
 function telaDizimo(sub){
   if (sub === 'cadastro') return telaCadastroDizimista();
@@ -1598,6 +1649,7 @@ function telaPagamento(tipo){
     const r = $('#resultado');
     r.innerHTML = `<div class="cartao pix">
       <div class="pix-valor">${reais(valor)}</div><div class="mudo" style="text-align:center">${esc(T.descr === 'Obra' ? 'Contribuição para a obra' : 'Dízimo')} · ${esc(meses)}</div>
+      <div class="aviso" id="confere-pix"><b>Antes de confirmar, veja no banco quem recebe:</b><br>${esc((PIX[tipo] || {}).titular || PIX.recebedor)}<br>Se aparecer outro nome, <b>não pague</b> e avise a secretaria.<br><b>A paróquia nunca muda o Pix por aviso. Confira o nome do recebedor no seu banco.</b></div>
       <div id="qr" class="qr" aria-label="QR Code do Pix"></div>
       <span class="rotulo">Pix copia e cola</span><textarea class="campo codigo" readonly rows="4">${esc(codigo)}</textarea>
       <button class="btn grande-btn" id="copiar">Copiar código Pix</button>
@@ -1648,7 +1700,7 @@ function telaCadastroDizimista(){
     <label>Nome completo<input class="campo" id="cn" required autocomplete="name"></label>
     <label>Telefone (WhatsApp)<input class="campo" id="ct" required inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999"></label>
     <label>Endereço<textarea class="campo" id="ce" required rows="2" autocomplete="street-address" placeholder="Rua, número, bairro, cidade"></textarea></label>
-    <label>CEP <span class="mudo pequeno">(se souber)</span><input class="campo" id="cc" inputmode="numeric" autocomplete="postal-code" placeholder="24400-000"></label>
+    <label>CEP <span class="mudo pequeno">(se souber)</span><input class="campo" id="cc" inputmode="numeric" autocomplete="postal-code" placeholder="24400-000" pattern="\\s*\\d{5}-?\\d{3}\\s*" title="8 números, como 24455-040"></label>
     <label>Data de aniversário<input class="campo" id="cd" required type="date"></label>
     <input id="csite" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     <label class="aceite"><input type="checkbox" id="cok" required> Autorizo a Paróquia Nossa Senhora do Amparo a guardar estes dados para o cadastro de dizimistas.</label>
@@ -1680,12 +1732,16 @@ async function avisoCadastros(caixa){
       ${abrir && mostra.length ? `<div class="cadastros">${mostra.map(c => `<div class="cad ${c.visto ? '' : 'novo'}"><b>${esc(c.nome)}</b>
         <span>📞 <a href="https://wa.me/55${esc(String(c.telefone).replace(/\D/g, ''))}" target="_blank" rel="noopener">${esc(c.telefone)}</a></span>
         <span>🎂 ${esc(String(c.nascimento).split('-').reverse().slice(0, 2).join('/'))}${c.cep ? ' · CEP ' + esc(c.cep) : ''}</span>
-        <span>${esc(c.endereco)}</span><small>cadastrado em ${new Date(c.data).toLocaleDateString('pt-BR')}</small></div>`).join('')}
-        ${novos.length ? '<button class="btn claro" id="avVisto" style="width:100%">Marcar como visto</button>' : ''}</div>` : ''}
+        <span>${esc(c.endereco)}</span><small>cadastrado em ${new Date(c.data).toLocaleDateString('pt-BR')}${c.numero ? ' · nº ' + esc(c.numero) + ' na planilha' : ''}</small>
+        ${c.situacao === 'ja_cadastrado' ? `<span style="font-weight:800;color:#9B2C2C">Esse nome já estava na planilha (nº ${esc(c.numero)}). Não foi criada outra linha: confira se é a mesma pessoa.</span>` : ''}
+        ${c.visto ? '' : `<button class="btn" data-cadok="${esc(c.id)}" style="margin-top:6px">OK</button>`}</div>`).join('')}</div>` : ''}
       <p class="pequeno" style="margin:6px 0 0"><button class="link" id="avTodos">${abrir === 'todos' ? 'Esconder cadastros' : 'Ver todos os cadastros pelo app (' + lista.length + ')'}</button></p>`;
     const a = $('#avAbrir'); if (a) a.onclick = () => desenha(abrir ? false : 'novos');
     $('#avTodos').onclick = () => desenha(abrir === 'todos' ? false : 'todos');
-    const v = $('#avVisto'); if (v) v.onclick = async () => { v.disabled = true; try { lista = (await servidor('cadastrosVistos')).cadastros; desenha(false); } catch(e){ toast(e.message); v.disabled = false; } };
+    // 27/12/2026: OK por pessoa (pedido do Ramon): a pessoa já está na planilha; o nome sai da lista de novos
+    caixa.querySelectorAll('[data-cadok]').forEach(b => b.onclick = async () => { if (b.disabled) return; b.disabled = true;
+      try { lista = (await servidor('cadastroOk', {id: b.dataset.cadok})).cadastros; desenha(lista.some(c => !c.visto) ? abrir : false); toast('OK, cadastro conferido'); }
+      catch(e){ toast(e.message); b.disabled = false; } });
   };
   desenha(false);
 }
@@ -1798,6 +1854,9 @@ function janela(html, classe){
 }
 const telMask = el => el.oninput = () => { const d = el.value.replace(/\D/g, '').slice(0, 11); el.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d; };
 const zapLink = t => { let d = String(t || '').replace(/\D/g, ''); if (d.length === 10 || d.length === 11) d = '55' + d; return 'https://wa.me/' + d; };
+// 27/12/2026: resposta da equipe pelo WhatsApp, com uma saudação pronta (a pessoa da equipe edita antes de enviar)
+const zapResposta = (tel, texto) => zapLink(tel) + '?text=' + encodeURIComponent(texto);
+const primeiro = n => String(n || '').trim().split(/\s+/)[0] || '';
 const ISCA = '<input name="site" class="isca" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">';
 
 // ================= CAIXINHA DE SUGESTÕES (botão flutuante) =================
@@ -1806,13 +1865,16 @@ $('#btnSugestao').onclick = () => {
     <p class="mudo" style="margin:6px 0 12px">O que o app ou a nossa igreja podem melhorar? A equipe da paróquia lê todas as mensagens.</p>
     <form class="form" id="fsug"><div class="escolha-vela"><button type="button" data-s="app" aria-pressed="true">📱 O app</button><button type="button" data-s="igreja" aria-pressed="false">⛪ A igreja</button></div>
       <textarea class="campo" id="sugTxt" maxlength="1000" required placeholder="Escreva aqui a sua sugestão…"></textarea>
-      <input class="campo" id="sugCont" maxlength="60" placeholder="Seu nome ou telefone (opcional)">${ISCA}
+      <input class="campo" id="sugNome" maxlength="60" placeholder="Seu nome (opcional)" autocomplete="name">
+      <label class="pequeno" style="font-weight:700">Quer resposta? Deixe seu WhatsApp
+        <input class="campo" id="sugZap" inputmode="tel" placeholder="(21) 99999-9999" autocomplete="tel"></label>${ISCA}
       <button class="btn ouro grande-btn">Enviar sugestão</button><button type="button" class="btn claro" id="sugFechar">Fechar</button></form>`);
   let sobre = 'app';
   j.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sobre = b.dataset.s; j.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-  $('#sugFechar').onclick = () => j.remove();
+  $('#sugFechar').onclick = () => j.remove(); telMask($('#sugZap'));
   $('#fsug').onsubmit = async ev => { ev.preventDefault(); const b = ev.submitter; b.disabled = true;
-    try { await servidor('feedback', {sobre, texto: $('#sugTxt').value, contato: $('#sugCont').value, site: j.querySelector('.isca').value}); j.remove(); toast('Obrigado! Sua sugestão foi enviada. 🙏'); }
+    try { await servidor('feedback', {sobre, texto: $('#sugTxt').value, nome: $('#sugNome').value, whatsapp: $('#sugZap').value, site: j.querySelector('.isca').value}); j.remove();
+      toast($('#sugZap') && $('#sugZap').value ? 'Obrigado! A equipe pode te responder pelo WhatsApp. 🙏' : 'Obrigado! Sua sugestão foi enviada. 🙏'); }
     catch(e){ toast(e.message); b.disabled = false; } };
 };
 
@@ -1940,7 +2002,7 @@ async function telaConfissao(){
 function reduzirFoto(arq, max = 1000){
   return new Promise((ok, erro) => { const img = new Image(), url = URL.createObjectURL(arq);
     img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas');
-      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .82).split(',')[1]); };
     img.onerror = () => { URL.revokeObjectURL(url); erro(new Error('Não consegui ler a foto')); }; img.src = url; });
 }
@@ -2005,6 +2067,33 @@ function reservarPeca(p, desenha){
 }
 
 // ================= VITRINE DO AMPARO =================
+// 27/12/2026: "6 Regras para Divulgação de Negócios e Serviços no App do Amparo" (arte enviada pelo Ramon). Mudou o texto? Troque a versão aqui E no servidor.
+const REGRAS_VITRINE_VERSAO = '2026-12-27';
+const REGRAS_VITRINE = [
+  ['Ser dizimista da comunidade', 'Para divulgar seu negócio ou serviço no App do Amparo, é necessário ser dizimista da nossa paróquia, contribuindo com a manutenção da Igreja, suas atividades pastorais e suas obras de evangelização.'],
+  ['Respeitar os princípios da fé católica', 'Os produtos e serviços divulgados devem estar de acordo com os ensinamentos, valores morais e princípios da Igreja Católica. Não será permitida a divulgação de atividades, produtos ou serviços que contrariem a fé cristã.'],
+  ['Agir com honestidade e responsabilidade', 'Todo anunciante deve oferecer produtos e serviços de qualidade, praticar preços justos, tratar seus clientes com respeito e cumprir os compromissos assumidos.'],
+  ['Promover o respeito e a união da comunidade', 'Não serão permitidas publicações com conteúdo ofensivo, discriminatório, político-partidário, imoral ou que provoque divisões e desrespeito entre os membros da comunidade.'],
+  ['Utilizar o aplicativo com finalidade comercial responsável', 'A divulgação deve ser clara, verdadeira e limitada à apresentação dos produtos e serviços oferecidos. Não será permitido utilizar o espaço para correntes, propagandas enganosas, conteúdos inadequados ou atividades sem relação com a proposta do aplicativo.'],
+  ['Cultivar o compromisso espiritual com a comunidade paroquial', 'Todo irmão e irmã que participa do App do Amparo é convidado a colocar em suas orações a nossa comunidade, os movimentos e as atividades da paróquia. Convidamos especialmente a rezar pelas "Velas Acesas" do app, lembrando em suas orações as intenções e necessidades dos nossos irmãos. Acreditamos que, além de contribuir com seus talentos, produtos e serviços, cada um pode colaborar espiritualmente, fortalecendo os laços de fé, fraternidade e comunhão que nos unem como Igreja.'],
+];
+const htmlRegrasVitrine = () => `<div class="cartao regras"><h2>6 regras para divulgar seu negócio ou serviço</h2>
+  <p class="intro">O objetivo é fortalecer a comunidade paroquial, valorizar os empreendedores da nossa comunidade e incentivar a vivência dos valores e princípios da fé católica.</p>
+  <ol>${REGRAS_VITRINE.map(([t, x], i) => `<li><i aria-hidden="true">${i + 1}</i><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></li>`).join('')}</ol>
+  <div class="fim"><h3>Nosso propósito</h3>
+    <p>O App do Amparo deseja ser muito mais do que um espaço de divulgação comercial. Queremos que seja também um ambiente de valorização dos empreendedores paroquianos, incentivo à economia local, promoção da fraternidade e vivência da fé.</p>
+    <p>Nosso desejo é construir uma comunidade na qual os irmãos possam se ajudar mutuamente, valorizar seus talentos, compartilhar oportunidades, rezar uns pelos outros e caminhar juntos na missão de evangelizar.</p>
+    <p class="lema">Fé que une, comunidade que acolhe!</p></div></div>`;
+function telaRegras(){
+  topo('Vitrine do Amparo', 'Regras para anunciar');
+  app.innerHTML = `<section class="tela">${htmlRegrasVitrine()}<button class="btn ouro grande-btn" style="margin-top:14px" onclick="location.hash='vitrine'">Voltar à Vitrine</button></section>`;
+}
+// por cima do formulário: lê as regras sem perder o que já foi digitado (e sem marcar a caixa)
+function abrirRegrasVitrine(){
+  const j = janela(`${htmlRegrasVitrine()}<button type="button" class="btn ouro grande-btn" style="margin-top:12px" id="rvOk">Voltar ao anúncio</button>`);
+  $('#rvOk').onclick = () => j.remove();
+  return j;
+}
 const CATEGORIAS = ['Alimentação','Beleza e estética','Saúde','Casa e reformas','Serviços','Moda','Educação e aulas','Festas e eventos','Transporte','Outros'];
 async function telaVitrine(){
   topo('Comunidade', 'Vitrine do Amparo');
@@ -2012,6 +2101,7 @@ async function telaVitrine(){
   app.innerHTML = `<section class="tela">
     <div class="vit-topo"><h2>🏪 Vitrine do Amparo</h2><p>Comércios, serviços e talentos da nossa comunidade. Precisou de algo? Dê preferência a quem reza com você!</p></div>
     <button class="btn ouro grande-btn" id="anunciar" style="margin-top:14px">📣 Anunciar meu comércio ou atividade</button>
+    <button class="btn claro ver-regras" onclick="location.hash='regras'">Regras para anunciar</button>
     <div class="busca" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input class="campo" id="qv" type="search" placeholder="O que você procura? (bolo, eletricista, aula…)" aria-label="Buscar na vitrine"></div>
     <div class="chips" id="cats"></div><div class="lista" id="anuncios"><div class="carregando">Carregando…</div></div></section>`;
@@ -2022,27 +2112,39 @@ async function telaVitrine(){
     $('#cats').querySelectorAll('button').forEach(b => b.onclick = () => { cat = b.textContent; desenha(); });
     const q = norm($('#qv').value).trim();
     const r = lista.filter(a => (cat === 'Todas' || a.categoria === cat) && (!q || norm([a.negocio, a.descricao, a.categoria, a.nome].join(' ')).includes(q)));
-    $('#anuncios').innerHTML = r.length ? r.map(a => `<div class="anuncio"><span class="cat">${esc(a.categoria || 'Outros')}</span><b>${esc(a.negocio)}</b>
+    $('#anuncios').innerHTML = r.length ? r.map(a => `<div class="anuncio">${a.foto ? `<img class="arte" src="${esc(a.foto)}" alt="Arte de ${esc(a.negocio)}" loading="lazy">` : ''}<span class="cat">${esc(a.categoria || 'Outros')}</span><b>${esc(a.negocio)}</b>
       ${a.descricao ? `<span>${esc(a.descricao)}</span>` : ''}<span class="pequeno mudo">com ${esc(a.nome)}</span>
       <div class="acoes"><a class="btn zap" href="${zapLink(a.telefone)}" target="_blank" rel="noopener">${ICONE_ZAP} Chamar no WhatsApp</a>
-        ${a.instagram ? `<a class="btn claro" href="https://instagram.com/${encodeURIComponent(a.instagram)}" target="_blank" rel="noopener">@${esc(a.instagram)}</a>` : ''}</div></div>`).join('')
+        ${a.instagram ? `<a class="btn claro" href="https://instagram.com/${encodeURIComponent(a.instagram)}" target="_blank" rel="noopener">@${esc(a.instagram)}</a>` : ''}</div>
+      ${sessao.papel ? `<button class="link pequeno" data-excluir="${esc(a.id)}" data-nome="${esc(a.negocio)}" style="color:#9B2C2C;font-weight:700;margin-top:10px">🗑️ Excluir anúncio</button>` : ''}</div>`).join('')
       : `<p class="mudo">${lista.length ? 'Nada encontrado.' : 'A vitrine está começando. Seja o primeiro a anunciar!'}</p>`;
+    ligarExcluirAnuncio($('#anuncios'), r2 => { lista = r2.filter(a => a.aprovado); desenha(); });
   };
   $('#qv').oninput = desenha;
   servidorGet('vitrine').then(j => { lista = j.anuncios || []; desenha(); }).catch(() => { const a = $('#anuncios'); if (a) a.innerHTML = '<p class="mudo">Sem conexão agora.</p>'; });
   $('#anunciar').onclick = () => {
-    const j = janela(`<h2 class="form-tit">Anunciar na Vitrine</h2><p class="mudo" style="margin:6px 0 12px">É de graça. A equipe da paróquia confere o anúncio antes de ele aparecer.</p>
+    const j = janela(`<h2 class="form-tit">Anunciar na Vitrine</h2><p class="mudo" style="margin:6px 0 12px">Anunciar não tem custo, mas é preciso ser dizimista da paróquia. A equipe da paróquia confere o anúncio antes de ele aparecer. O anúncio fica no ar por 30 dias após a aprovação. Depois, fale com a paróquia para renovar. <button type="button" class="link" id="aRegrasLer">Ler as regras</button></p>
       <form class="form" id="fan"><label>Nome do comércio ou serviço<input class="campo" id="aNeg" maxlength="60" required placeholder="Ex.: Bolos da Dona Maria"></label>
       <label>Categoria<select class="campo" id="aCat">${CATEGORIAS.map(c => `<option>${c}</option>`).join('')}</select></label>
       <label>O que você oferece<textarea class="campo" id="aDesc" maxlength="300" rows="3" placeholder="Ex.: bolos caseiros por encomenda, entrego no bairro"></textarea></label>
-      <label>Seu nome<input class="campo" id="aNome" maxlength="60" required autocomplete="name"></label>
+      <label>Nome completo <span class="mudo pequeno">(como está no cadastro do dízimo)</span><input class="campo" id="aNome" maxlength="60" required autocomplete="name" pattern="\\s*\\S{2,}(\\s+\\S+)+\\s*" title="Escreva nome e sobrenome"></label>
       <label>WhatsApp<input class="campo" id="aTel" required inputmode="tel" placeholder="(21) 99999-9999"></label>
-      <label>Instagram <span class="mudo pequeno">(opcional)</span><input class="campo" id="aIg" maxlength="40" placeholder="@seuperfil"></label>${ISCA}
-      <label class="aceite"><input type="checkbox" required> Autorizo mostrar estes dados na Vitrine do app da paróquia.</label>
+      <label>Instagram <span class="mudo pequeno">(opcional)</span><input class="campo" id="aIg" maxlength="40" placeholder="@seuperfil"></label>
+      <label>Arte ou logo do negócio <span class="mudo pequeno">(opcional)</span><input class="campo" id="aArte" type="file" accept="image/*"></label>
+      <div class="arte-previa" id="aArtePrev" hidden><img alt="Prévia da arte"><button type="button" class="btn claro" id="aArteTira">Remover</button></div>${ISCA}
+      <label class="aceite"><input type="checkbox" required> Autorizo mostrar meu nome completo, WhatsApp e os dados do anúncio na Vitrine do app da paróquia.</label>
+      <label class="aceite"><input type="checkbox" id="aRegras" required> Sou dizimista da paróquia, li e aceito as <button type="button" class="link" id="aRegrasLer2">regras para anunciar</button>.</label>
       <button class="btn ouro grande-btn">Enviar anúncio</button><button type="button" class="btn claro" id="aFechar">Voltar</button></form>`);
     telMask($('#aTel')); $('#aFechar').onclick = () => j.remove();
+    $('#aRegrasLer').onclick = $('#aRegrasLer2').onclick = ev => { ev.preventDefault(); ev.stopPropagation(); abrirRegrasVitrine(); };
+    let arte = '', lendoArte = null;
+    $('#aArte').onchange = () => { const a = $('#aArte').files[0]; arte = ''; $('#aArtePrev').hidden = true; if (!a) return;
+      if (!/^image\//.test(a.type)) { toast('Escolha uma imagem (foto ou logo).'); $('#aArte').value = ''; return; }
+      lendoArte = reduzirFoto(a, 1200).then(b => { arte = b; $('#aArtePrev img').src = 'data:image/jpeg;base64,' + b; $('#aArtePrev').hidden = false; })
+        .catch(e => { toast(e.message); $('#aArte').value = ''; }).finally(() => { lendoArte = null; }); };
+    $('#aArteTira').onclick = () => { arte = ''; $('#aArte').value = ''; $('#aArtePrev').hidden = true; };
     $('#fan').onsubmit = async ev => { ev.preventDefault(); const b = ev.submitter; b.disabled = true;
-      try { await servidor('anunciar', {negocio: $('#aNeg').value, categoria: $('#aCat').value, descricao: $('#aDesc').value, nome: $('#aNome').value, telefone: $('#aTel').value, instagram: $('#aIg').value, site: j.querySelector('.isca').value});
+      try { if (lendoArte) await lendoArte; await servidor('anunciar', {negocio: $('#aNeg').value, categoria: $('#aCat').value, descricao: $('#aDesc').value, nome: $('#aNome').value, telefone: $('#aTel').value, instagram: $('#aIg').value, site: j.querySelector('.isca').value, aceite: $('#aRegras').checked, regras: $('#aRegras').checked, foto: arte});
         j.remove(); toast('Anúncio enviado! Ele aparece depois que a equipe conferir. 🙏'); }
       catch(e){ toast(e.message); b.disabled = false; } };
   };
@@ -2116,10 +2218,11 @@ function campoTrocarPin(el){
   el.innerHTML = `<h2>🔑 ${master ? 'Trocar PINs' : 'Trocar meu PIN'}</h2>
     <form class="cartao form" id="ftp">
       ${master ? `<label>De qual acesso?<select class="campo" id="tpAlvo"><option value="master">Master (o seu)</option><option value="padre">Padre</option><option value="dizimo">Pastoral do Dízimo</option><option value="pascom">Pascom</option></select></label>` : `<p class="mudo" style="margin:0">Você está como <b>${esc(NOME_PAPEL[sessao.papel] || '')}</b>. O PIN novo vale na hora, para todos que usam este acesso.</p>`}
-      <label>PIN novo<input class="campo" id="tpNovo" type="password" minlength="4" maxlength="40" autocomplete="new-password" required></label>
-      <label>Repita o PIN novo<input class="campo" id="tpNovo2" type="password" minlength="4" maxlength="40" autocomplete="new-password" required></label>
+      <label>${master ? 'Seu PIN Master atual' : 'Seu PIN atual'}<input class="campo" id="tpAtual" type="password" maxlength="40" autocomplete="current-password" autocapitalize="off" required></label>
+      <label>PIN novo<input class="campo" id="tpNovo" type="password" minlength="8" maxlength="40" autocomplete="new-password" autocapitalize="off" required></label>
+      <label>Repita o PIN novo<input class="campo" id="tpNovo2" type="password" minlength="8" maxlength="40" autocomplete="new-password" autocapitalize="off" required></label>
       <button class="btn ouro grande-btn">Trocar PIN</button>
-      <p class="pequeno mudo" style="margin:0">Use de 4 a 40 letras ou números. Não use o mesmo PIN de outro acesso.</p></form>`;
+      <p class="pequeno mudo" style="margin:0">Use de 8 a 40 letras e números misturados. Não use o mesmo PIN de outro acesso. O Ramon recebe um aviso a cada troca.</p></form>`;
   $('#ftp').onsubmit = async ev => {
     ev.preventDefault();
     const novo = $('#tpNovo').value.trim(), alvo = master ? $('#tpAlvo').value : '';
@@ -2127,8 +2230,8 @@ function campoTrocarPin(el){
     if (!confirm(master && alvo !== 'master' ? `Trocar o PIN de ${NOME_PAPEL[alvo]}? Quem usa esse acesso vai precisar do PIN novo.` : 'Trocar o seu PIN agora?')) return;
     const b = ev.submitter; b.disabled = true;
     try {
-      const j = await servidor('trocarPin', {novo, alvo});
-      if (j.proprio) { sessao = {pin: novo, papel: sessao.papel}; guardar('sessao', sessao); }
+      const j = await servidor('trocarPin', {novo, alvo, pinAtual: $('#tpAtual').value.trim()});
+      if (j.proprio) { sessao = j.token ? {token: j.token, papel: sessao.papel} : {pin: novo, papel: sessao.papel}; guardar('sessao', sessao); }
       $('#ftp').reset(); toast(j.proprio ? 'Seu PIN foi trocado. Use o novo da próxima vez.' : `PIN de ${NOME_PAPEL[j.alvo]} trocado.`);
     } catch(e){ toast(e.message); }
     b.disabled = false;
@@ -2136,20 +2239,69 @@ function campoTrocarPin(el){
 }
 
 // ================= EQUIPE: sugestões e vitrine para aprovar =================
+// 27/12/2026: resultado da conferência com o cadastro de dizimistas (só a equipe vê; a decisão é da equipe)
+function linhaCadastro(a){
+  const c = a.cadastro || {}, cor = c.resultado === 'encontrado' ? '#2D6A3E' : c.resultado === 'nao' ? '#9B2C2C' : 'var(--ouro)';
+  let t = c.resultado === 'encontrado' ? 'Dizimista encontrado no cadastro' + (c.telefoneConfere ? ', telefone confere' : ', telefone diferente')
+    : c.resultado === 'conferir' ? (c.motivo === 'homonimo' ? `Conferir: ${c.quantos} pessoas com esse nome no cadastro` : `Conferir: nome parecido no cadastro (${esc(c.nomeParecido || '')})`)
+    : c.resultado === 'nao' ? 'Não encontrado no cadastro' : 'Cadastro indisponível agora';
+  if (c.recenteApp) t += ' · cadastro recente pelo app'; else if (c.semNumero) t += ' · cadastro ainda sem número';
+  return `<span class="pequeno" style="font-weight:800;color:${cor}">${t}</span>`;
+}
+// dias que faltam até a data (0 = hoje é o último dia), pelo dia do celular; quem decide se aparece é o servidor
+const diasAte = iso => { if (!iso) return 99; const [a, m, d] = iso.split('-').map(Number), [ha, hm, hd] = isoHoje().split('-').map(Number); return Math.round((Date.UTC(a, m - 1, d) - Date.UTC(ha, hm - 1, hd)) / 864e5); };
+// 27/12/2026: botão "Excluir anúncio" (Vitrine e área da equipe). O servidor confere a sessão; esconder o botão não basta.
+function ligarExcluirAnuncio(caixa, depois){
+  caixa.querySelectorAll('[data-excluir]').forEach(b => b.onclick = async () => {
+    if (b.disabled) return;
+    if (!confirm(`Excluir o anúncio de ${b.dataset.nome}? Ele sai da Vitrine para todos.`)) return;
+    b.disabled = true; b.textContent = 'Excluindo…';
+    try { const j = await servidor('excluirAnuncio', {id: b.dataset.excluir}); depois(j.anuncios || []); toast('Anúncio excluído'); }
+    catch(e){ toast(e.message); b.disabled = false; b.textContent = '🗑️ Excluir anúncio'; }
+  });
+}
 async function secoesEquipe(caixa){
-  caixa.innerHTML = `<div class="secao-equipe" id="eqVitrine"></div><div class="secao-equipe" id="eqSug"></div><div class="secao-equipe" id="eqPin"></div>`;
+  caixa.innerHTML = `<div class="secao-equipe" id="eqUso"></div><div class="secao-equipe" id="eqVitrine"></div><div class="secao-equipe" id="eqSug"></div><div class="secao-equipe" id="eqPin"></div>`;
+  servidor('usoApp').then(u => { const d = u.dias || [], hoje = new Date().toLocaleDateString('sv-SE', {timeZone: 'America/Sao_Paulo'});
+    const h = (d.find(x => x.dia === hoje) || {}).acessos || 0, ult7 = d.slice(-7), media = ult7.length ? Math.round(ult7.reduce((s, x) => s + x.acessos, 0) / ult7.length) : 0;
+    const max = Math.max(1, ...ult7.map(x => x.acessos)), ps = u.porSistema || {};
+    $('#eqUso').innerHTML = `<h2>📲 Uso do app</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px">
+        <div class="item-equipe" style="text-align:center"><b style="font-size:28px">${u.instalados}</b><span class="pequeno">aparelhos com o app instalado</span></div>
+        <div class="item-equipe" style="text-align:center"><b style="font-size:28px">${h}</b><span class="pequeno">acessos hoje</span></div>
+        <div class="item-equipe" style="text-align:center"><b style="font-size:28px">${media}</b><span class="pequeno">média por dia (7 dias)</span></div>
+        <div class="item-equipe" style="text-align:center"><b style="font-size:28px">${u.avisos}</b><span class="pequeno">com os avisos ligados</span></div></div>
+      ${ult7.length ? `<div style="display:flex;gap:6px;align-items:flex-end;min-height:110px;margin:10px 0 2px">${ult7.map(x => `<div style="flex:1;text-align:center" title="${x.acessos} acessos"><div style="height:${Math.max(4, Math.round(x.acessos / max * 70))}px;background:var(--azul,#2C68B0);border-radius:4px 4px 0 0"></div><small>${x.dia.slice(8)}/${x.dia.slice(5, 7)}</small><br><small><b>${x.acessos}</b></small></div>`).join('')}</div>` : ''}
+      <p class="pequeno mudo" style="margin:6px 0 0">Instalados: ${ps.android || 0} Android, ${ps.iphone || 0} iPhone, ${(ps.computador || 0) + (ps.outro || 0)} outros. Conta cada aparelho uma vez por dia, sem nome. Quem instalou antes desta versão entra na conta quando abrir o app de novo.</p>`;
+  }).catch(e => { $('#eqUso').textContent = e.message; });
   campoTrocarPin($('#eqPin'));
-  const vit = lista => { const pend = lista.filter(a => !a.aprovado);
-    $('#eqVitrine').innerHTML = `<h2>🏪 Vitrine: anúncios para conferir</h2>${pend.length ? pend.map(a => `<div class="item-equipe novo"><b>${esc(a.negocio)}</b><span>${esc(a.categoria)} · ${esc(a.nome)} · ${esc(a.telefone)}${a.instagram ? ' · @' + esc(a.instagram) : ''}</span>${a.descricao ? `<span class="mudo">${esc(a.descricao)}</span>` : ''}
-      <div class="acoes"><button class="btn" data-ok="${esc(a.id)}">Aprovar</button><button class="btn claro" data-no="${esc(a.id)}">Recusar</button></div></div>`).join('') : '<p class="mudo">Nenhum anúncio esperando.</p>'}
-      <p class="pequeno mudo">${lista.filter(a => a.aprovado).length} anúncio(s) no ar. <button class="link" onclick="location.hash='vitrine'">Ver a Vitrine</button></p>`;
+  const vit = lista => { const pend = lista.filter(a => !a.aprovado), noAr = lista.filter(a => a.aprovado && !a.vencido), vencidos = lista.filter(a => a.vencido);
+    $('#eqVitrine').innerHTML = `<h2>🏪 Vitrine: anúncios para conferir</h2>${pend.length ? pend.map(a => `<div class="item-equipe novo">${a.foto ? `<img class="arte-eq" src="${esc(a.foto)}" alt="Arte enviada">` : ''}<b>${esc(a.negocio)}</b><span>${esc(a.categoria)} · ${esc(a.nome)} · ${esc(a.telefone)}${a.instagram ? ' · @' + esc(a.instagram) : ''}</span>${a.descricao ? `<span class="mudo">${esc(a.descricao)}</span>` : ''}${linhaCadastro(a)}
+      <span class="pequeno" style="font-weight:800;color:${a.declarouDizimista ? 'var(--ouro)' : '#9B2C2C'}">${a.declarouDizimista ? 'Declarou ser dizimista: confirme antes de aprovar.' : 'Anúncio antigo, sem o aceite das regras: confira'}</span>
+      <div class="acoes"><a class="btn zap" href="${zapResposta(a.telefone, `Olá, ${primeiro(a.nome)}! Aqui é da Paróquia Nossa Senhora do Amparo, sobre o seu pedido de anúncio "${a.negocio}" na Vitrine do app. `)}" target="_blank" rel="noopener">${ICONE_ZAP} Responder</a><button class="btn" data-ok="${esc(a.id)}">Aprovar</button><button class="btn claro" data-no="${esc(a.id)}">Recusar</button></div></div>`).join('') : '<p class="mudo">Nenhum anúncio esperando.</p>'}
+      <h2 style="margin-top:16px">Anúncios no ar (${noAr.length})</h2>${noAr.map(a => { const d = diasAte(a.validoAte);
+        return `<div class="item-equipe"><b>${esc(a.negocio)}</b><span>${esc(a.categoria)} · ${esc(a.nome)}</span>${linhaCadastro(a)}
+      <span class="pequeno" style="font-weight:800;color:${d <= 5 ? '#9B2C2C' : 'var(--mudo)'}">No ar até ${dataBR(a.validoAte).slice(0, 5)}${d <= 5 ? ` · ${d === 0 ? 'último dia' : `faltam ${d} dia(s)`}` : ''}</span>${a.declarouDizimista ? '' : '<span class="pequeno" style="font-weight:800;color:#9B2C2C">Entrou antes das regras: confira se é dizimista</span>'}
+      <div class="acoes"><a class="btn zap" href="${zapResposta(a.telefone, `Olá, ${primeiro(a.nome)}! Aqui é da Paróquia Nossa Senhora do Amparo, sobre o seu anúncio "${a.negocio}" na Vitrine do app. `)}" target="_blank" rel="noopener">${ICONE_ZAP} Responder</a>${d <= 5 ? `<button class="btn" data-renovar="${esc(a.id)}">Renovar por 30 dias</button>` : ''}<button class="btn claro" data-excluir="${esc(a.id)}" data-nome="${esc(a.negocio)}">🗑️ Excluir anúncio</button></div></div>`; }).join('') || '<p class="mudo">Nenhum anúncio no ar.</p>'}
+      ${vencidos.length ? `<h2 style="margin-top:16px">Vencidos (${vencidos.length})</h2>${vencidos.map(a => `<div class="item-equipe"><b>${esc(a.negocio)}</b><span>${esc(a.categoria)} · ${esc(a.nome)}</span>${linhaCadastro(a)}
+      <span class="pequeno mudo">Venceu em ${dataBR(a.validoAte).slice(0, 5)}. Não aparece mais na Vitrine.</span>
+      <div class="acoes"><a class="btn zap" href="${zapResposta(a.telefone, `Olá, ${primeiro(a.nome)}! Aqui é da Paróquia Nossa Senhora do Amparo. O seu anúncio "${a.negocio}" na Vitrine do app completou 30 dias. `)}" target="_blank" rel="noopener">${ICONE_ZAP} Responder</a><button class="btn" data-renovar="${esc(a.id)}">Renovar por 30 dias</button><button class="btn claro" data-excluir="${esc(a.id)}" data-nome="${esc(a.negocio)}">🗑️ Excluir anúncio</button></div></div>`).join('')}` : ''}
+      <p class="pequeno mudo"><button class="link" onclick="location.hash='vitrine'">Ver a Vitrine</button></p>`;
+    ligarExcluirAnuncio($('#eqVitrine'), vit);
+    $('#eqVitrine').querySelectorAll('[data-renovar]').forEach(b => b.onclick = async () => { if (b.disabled) return; b.disabled = true;
+      try { const j = await servidor('renovarAnuncio', {id: b.dataset.renovar}); vit(j.anuncios || []); toast('Renovado até ' + dataBR(j.validoAte).slice(0, 5)); }
+      catch(e){ toast(e.message); b.disabled = false; } });
     $('#eqVitrine').querySelectorAll('[data-ok],[data-no]').forEach(b => b.onclick = async () => {
       const apagar = !!b.dataset.no; if (apagar && !confirm('Recusar e apagar este anúncio?')) return;
       try { vit((await servidor('aprovarAnuncio', {id: b.dataset.ok || b.dataset.no, apagar})).anuncios); } catch(e){ toast(e.message); } }); };
   const sug = lista => { const novas = lista.filter(s => !s.visto);
     $('#eqSug').innerHTML = `<h2>💬 Caixinha de sugestões ${novas.length ? `<span class="status aguarda">${novas.length} nova(s)</span>` : ''}</h2>${lista.length ? lista.slice(0, 40).map(s => `<div class="item-equipe ${s.visto ? '' : 'novo'}"><span class="pequeno" style="font-weight:800;color:var(--ouro)">Sobre ${esc(s.sobre)}</span><span>${esc(s.texto)}</span>
-      <small class="mudo">${s.contato ? esc(s.contato) + ' · ' : ''}${new Date(s.data).toLocaleDateString('pt-BR')}</small></div>`).join('') + (novas.length ? '<button class="btn claro" id="sugVistas">Marcar como lidas</button>' : '') : '<p class="mudo">Nenhuma sugestão ainda.</p>'}`;
-    const v = $('#sugVistas'); if (v) v.onclick = async () => { try { sug((await servidor('sugestoesVistas')).lista); } catch(e){ toast(e.message); } }; };
+      <small class="mudo">${s.nome ? esc(s.nome) + ' · ' : ''}${s.contato && !s.whatsapp ? esc(s.contato) + ' · ' : ''}${s.whatsapp ? esc(s.whatsapp) + ' · ' : ''}${new Date(s.data).toLocaleDateString('pt-BR')}</small>
+      ${s.whatsapp ? `<div class="acoes"><a class="btn zap" href="${zapResposta(s.whatsapp, `Olá${s.nome ? ', ' + primeiro(s.nome) : ''}! Aqui é da Paróquia Nossa Senhora do Amparo. Recebemos a sua sugestão sobre ${s.sobre === 'Igreja' ? 'a nossa igreja' : 'o app'}: "${String(s.texto).slice(0, 120)}${String(s.texto).length > 120 ? '…' : ''}". `)}" target="_blank" rel="noopener">${ICONE_ZAP} Responder no WhatsApp</a>
+        ${s.respondidoEm ? `<span class="pequeno" style="font-weight:800;color:#2D6A3E">✓ Respondida em ${new Date(s.respondidoEm).toLocaleDateString('pt-BR')}</span>` : `<button class="btn claro" data-resp="${esc(s.id)}">Marcar como respondida</button>`}</div>` : '<span class="pequeno mudo">Sem WhatsApp para resposta.</span>'}</div>`).join('') + (novas.length ? '<button class="btn claro" id="sugVistas">Marcar como lidas</button>' : '') : '<p class="mudo">Nenhuma sugestão ainda.</p>'}`;
+    const v = $('#sugVistas'); if (v) v.onclick = async () => { try { sug((await servidor('sugestoesVistas')).lista); } catch(e){ toast(e.message); } };
+    $('#eqSug').querySelectorAll('[data-resp]').forEach(b => b.onclick = async () => { if (b.disabled) return; b.disabled = true;
+      try { sug((await servidor('sugestaoRespondida', {id: b.dataset.resp})).lista); toast('Marcada como respondida'); } catch(e){ toast(e.message); b.disabled = false; } }); };
   servidor('vitrineEquipe').then(j => vit(j.anuncios)).catch(e => $('#eqVitrine').textContent = e.message);
   servidor('sugestoes').then(j => sug(j.lista)).catch(e => $('#eqSug').textContent = e.message);
 }
@@ -2393,7 +2545,7 @@ function telaEntrada(){
   $('#entForm').onsubmit = async ev => {
     ev.preventDefault(); const pin = $('#entPin').value.trim(); if (!pin) return;
     $('#entMsg').style.color = '#C9D6EE'; $('#entMsg').textContent = 'Conferindo…';
-    try { sessao = {pin}; const j = await servidor('entrar'); sessao = {pin, papel: j.papel}; guardar('sessao', sessao); atualizarNav();
+    try { sessao = {pin}; const j = await servidor('entrar'); sessao = sessaoDe(pin, j); guardar('sessao', sessao); atualizarNav();
       toast('Bem-vindo(a), ' + NOME_PAPEL[j.papel] + '!'); sair(); rota(); }
     catch(e){ sessao = ler('sessao', {pin:'', papel:''}); $('#entMsg').style.color = '#FFB4A8'; $('#entMsg').textContent = e.message; }
   };
