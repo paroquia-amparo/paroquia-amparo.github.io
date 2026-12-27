@@ -322,6 +322,7 @@ body:has(.baixar-app:not([hidden])) .tela{padding-bottom:90px}
 .arte-caixa img{width:100%;height:auto;display:block;border-radius:10px}
 .arte-botoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .arte-botoes .btn{text-decoration:none}
+.arte-fundo{overflow-y:auto;place-items:start center}.arte-caixa{margin:auto 0}
 
 /* Pastoral do Dízimo: mural */
 .mural{background:#B88A5A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .16 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -727,6 +728,47 @@ body.menu-aberto{overflow:hidden}
   .grade{grid-template-columns:repeat(4,1fr)}
   .grande.largo{grid-column:span 2}
 }
+/* 27/12/2026: painel do dízimo (Padre e Master), gráficos animados no estilo do Via */
+.pd-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.pd-kpi{background:var(--papel);border-radius:var(--r);box-shadow:var(--sombra);padding:14px 12px;text-align:center}
+.pd-kpi b{display:block;font-family:var(--disp);font-size:36px;line-height:1;color:var(--azul)}
+.pd-kpi span{font-size:13px;color:var(--mudo)}
+.pd-cartao{background:var(--papel);border-radius:var(--r);box-shadow:var(--sombra);padding:16px;margin:0 0 14px}
+.pd-cartao h2{font-family:var(--disp);color:var(--azul);font-size:24px;margin:0 0 2px}
+.pd-cartao p.sub{margin:0 0 10px;color:var(--mudo);font-size:14px}
+.pd-anos{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.pd-anos button{border:1.5px solid var(--linha2);background:var(--papel);border-radius:99px;padding:7px 16px;font-weight:800;color:var(--azul)}
+.pd-anos button[aria-pressed="true"]{background:var(--azul);color:#fff;border-color:var(--azul)}
+.pd-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mudo);margin:8px 0 0}
+.pd-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pd-barras{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:190px;position:relative}
+.pd-mes{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;cursor:pointer}
+.pd-par{display:flex;gap:2px;align-items:flex-end;height:calc(100% - 20px);width:100%;justify-content:center}
+.pd-trilho{position:relative;width:46%;max-width:16px;height:100%;border-radius:6px 6px 3px 3px;background:rgba(28,74,147,.08);overflow:hidden}
+.pd-trilho.a0{background:rgba(185,138,46,.12)}
+.pd-enche{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:6px 6px 3px 3px;background:var(--azul2);transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.pd-trilho.a0 .pd-enche{background:var(--ouro)}
+.pd-mes small{font-size:11px;color:var(--fraco);margin-top:4px;font-weight:700}
+.pd-mes.sel small{color:var(--azul)}
+.pd-dica{min-height:22px;font-size:14px;margin-top:8px;color:var(--tinta)}
+.pd-linha{width:100%;height:auto;display:block;overflow:visible}
+.pd-linha text{font:700 11px var(--corpo);fill:var(--fraco)}
+.pd-linha .gr{stroke:var(--linha);stroke-width:1}
+.pd-linha .tr{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1)}
+.pd-linha.ve .tr{stroke-dashoffset:0}
+.pd-linha .pt{opacity:0;transition:opacity .4s 1.5s}.pd-linha.ve .pt{opacity:1}
+.pd-rosca{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center}
+.pd-rosca .rc{position:relative}.pd-rosca svg{display:block;width:100%;transform:rotate(-90deg)}
+.pd-rosca circle{fill:none;stroke-width:17;stroke-dasharray:0 100;transition:stroke-dasharray 1.4s cubic-bezier(.4,0,.2,1)}
+.pd-rosca .ce{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.pd-rosca .ce b{font-family:var(--disp);font-size:30px;color:var(--azul)}.pd-rosca .ce small{font-size:12px;color:var(--mudo)}
+.pd-faixa{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.pd-faixa:last-child{border:0}.pd-faixa b{font-variant-numeric:tabular-nums}
+.pd-tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pd-tres div{border-radius:14px;padding:12px 8px;text-align:center;background:var(--azulbg)}
+.pd-tres b{display:block;font-family:var(--disp);font-size:30px;line-height:1}
+.pd-tres span{font-size:12.5px;color:var(--mudo)}
+@media (prefers-reduced-motion:reduce){.pd-enche,.pd-linha .tr,.pd-rosca circle,.pd-linha .pt{transition:none}}
 </style>
 
 <header class="topo">
@@ -859,7 +901,7 @@ async function carregar(nome){
 
 // ---------- rotas ----------
 const rotas = {inicio:telaInicio, dizimo:telaDizimo, devocionarios:telaDevocionarios, oracoes:telaOracoes, oracao:telaOracao, evangelho:telaEvangelho, santo:telaSanto, novenas:telaNovenas, novena:telaNovena, biblia:telaBiblia, pastoral:telaPastoral,
-  velas:telaVelas, tercos:telaTercos, confissao:telaConfissao, bazar:telaBazar, vitrine:telaVitrine, regras:telaRegras, missas:telaMissas, evento:telaEvento, eventos:telaEventos};
+  velas:telaVelas, tercos:telaTercos, confissao:telaConfissao, bazar:telaBazar, vitrine:telaVitrine, regras:telaRegras, missas:telaMissas, evento:telaEvento, eventos:telaEventos, painel:telaPainel};
 function ir(h){ location.hash = h; }
 function rota(){
   const [nome, ...args] = (location.hash.slice(1) || 'inicio').split('/').map(decodeURIComponent);
@@ -2306,6 +2348,86 @@ async function secoesEquipe(caixa){
   servidor('sugestoes').then(j => sug(j.lista)).catch(e => $('#eqSug').textContent = e.message);
 }
 
+// ================= PAINEL DO DÍZIMO (27/12/2026) =================
+// Só Padre e Master. O servidor lê as caixinhas de cada mês nas planilhas de cada ano e devolve só números.
+const PAINEL_LIGADO = false; // 27/12: o Ramon pediu para deixar o painel para depois; ligar só quando ele mandar
+const MES3 = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const COR_ANO = ['var(--ouro)', 'var(--azul2)'];
+function contarAte(el, alvo, sufixo = ''){
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { el.textContent = alvo + sufixo; return; }
+  const t0 = performance.now(), dur = 1100;
+  const passo = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(alvo * e) + sufixo; if (k < 1) requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+}
+function quandoVisivel(el, fn){
+  if (!('IntersectionObserver' in window)) return fn();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); fn(); } }), {threshold: .25}); io.observe(el);
+}
+async function telaPainel(){
+  topo('Padre e Master', 'Painel do Dízimo');
+  if (!PAINEL_LIGADO) { ir('pastoral'); return; }
+  if (!['padre', 'master'].includes(sessao.papel)) { app.innerHTML = '<section class="tela"><p class="mudo">Este painel é só para o Padre e o acesso Master.</p></section>'; return; }
+  app.innerHTML = '<section class="tela"><p class="mudo">Lendo as planilhas do dízimo…</p></section>';
+  let r; try { r = await servidor('painelDizimo'); } catch(e){ app.innerHTML = `<section class="tela"><p class="mudo">${esc(e.message)}</p></section>`; return; }
+  const anos = r.anos || [], D = r.dados || {};
+  if (!anos.length) { app.innerHTML = '<section class="tela"><p class="mudo">Não encontrei dados nas planilhas.</p></section>'; return; }
+  const comDado = anos.filter(a => D[a].meses > 0), padrao = comDado[comDado.length - 1] || anos[anos.length - 1];
+  const doisAnos = anos.slice(-2);
+  app.innerHTML = `<section class="tela">
+    <div class="pd-anos" id="pdAnos">${anos.map(a => `<button data-ano="${a}" aria-pressed="${a === padrao}">${a}</button>`).join('')}</div>
+    <div id="pdKpis" class="pd-kpis"></div>
+    <div class="pd-cartao"><h2>Dizimistas por mês</h2><p class="sub">Quantos devolveram o dízimo em cada mês. ${doisAnos.length > 1 ? `${doisAnos[0]} × ${doisAnos[1]}, mês a mês.` : ''} Toque num mês para comparar.</p>
+      <div class="pd-barras" id="pdBarras">${MES3.map((m, i) => `<div class="pd-mes" data-m="${i}"><div class="pd-par">${doisAnos.map((a, k) => `<div class="pd-trilho a${doisAnos.length > 1 ? k : 1}"><div class="pd-enche" data-v="${D[a].porMes[i]}"></div></div>`).join('')}</div><small>${m}</small></div>`).join('')}</div>
+      <div class="pd-leg">${doisAnos.map((a, k) => `<span><i style="background:${COR_ANO[doisAnos.length > 1 ? k : 1]}"></i>${a}</span>`).join('')}<span><i style="background:rgba(28,74,147,.1)"></i>trilho = todos os números da planilha</span></div>
+      <div class="pd-dica" id="pdDica"></div></div>
+    <div class="pd-cartao" id="pdRec"></div>
+    <div class="pd-cartao" id="pdFid"></div>
+    <div class="pd-cartao" id="pdVirada"></div>
+    <div class="pd-cartao"><h2>Arrecadação</h2><p class="sub" style="margin:0">As planilhas do dízimo no Drive marcam só quem devolveu em cada mês, sem o valor em reais. Quando o valor de cada mês for registrado em uma planilha, a evolução da arrecadação aparece aqui.</p></div>
+    <p class="pequeno mudo">Fonte: aba “Contribuições” das planilhas Cadastro Dizimista de cada ano. Atualizado ${new Date(r.atualizado).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'})}. Sem nomes: só contagens.${(r.avisos || []).length ? '<br>' + r.avisos.map(esc).join('<br>') : ''}</p>
+  </section>`;
+  // barras: escala pelo maior nº de linhas da planilha
+  const teto = Math.max(1, ...doisAnos.map(a => D[a].numeros));
+  quandoVisivel($('#pdBarras'), () => $('#pdBarras').querySelectorAll('.pd-enche').forEach((b, i) => setTimeout(() => b.style.height = (Number(b.dataset.v) / teto * 100) + '%', 30 * Math.floor(i / doisAnos.length))));
+  const dica = i => { const txt = doisAnos.map(a => `<b>${a}</b>: ${D[a].porMes[i]}`).join(' · ');
+    let dif = ''; if (doisAnos.length > 1) { const [x, y] = doisAnos.map(a => D[a].porMes[i]); if (D[doisAnos[1]].meses > i && x) { const p = Math.round((y - x) / x * 100); dif = ` · <b style="color:${p >= 0 ? 'var(--ok)' : 'var(--erro)'}">${p >= 0 ? '▲' : '▼'} ${Math.abs(p)}%</b>`; } }
+    $('#pdDica').innerHTML = `${MESES[i]}: ${txt}${dif}`;
+    $('#pdBarras').querySelectorAll('.pd-mes').forEach(m => m.classList.toggle('sel', Number(m.dataset.m) === i)); };
+  $('#pdBarras').querySelectorAll('.pd-mes').forEach(m => m.onclick = () => dica(Number(m.dataset.m)));
+  const ref = D[padrao]; dica(Math.max(0, ref.meses - 1));
+
+  const desenhaAno = ano => { const d = D[ano], f = d.faixas, ativos = d.ativos;
+    $('#pdKpis').innerHTML = [[d.cadastrados, 'dizimistas cadastrados'], [ativos, `devolveram em ${ano}`], [d.media, 'média por mês'], [f.fieis, d.meses ? `todos os ${d.meses} meses` : 'todos os meses']]
+      .map(([v, t]) => `<div class="pd-kpi"><b data-v="${v}">0</b><span>${t}</span></div>`).join('');
+    $('#pdKpis').querySelectorAll('b').forEach(b => contarAte(b, Number(b.dataset.v)));
+    // recorrência (rosca)
+    const fat = [['Fiéis: todos os meses', f.fieis, 'var(--ok)'], ['Frequentes: 3 de cada 4 meses ou mais', f.frequentes, 'var(--azul2)'], ['De vez em quando', f.ocasionais, 'var(--ouro)'], ['Nenhum mês', f.nunca, '#CFC8B8']];
+    const tot = Math.max(1, fat.reduce((s, x) => s + x[1], 0)); let ac = 0;
+    $('#pdRec').innerHTML = `<h2>Recorrência em ${ano}</h2><p class="sub">${d.meses ? `Quantas vezes cada número da planilha devolveu, nos ${d.meses} meses com marcação.` : 'Este ano ainda não tem nenhum mês marcado na planilha.'}</p>
+      <div class="pd-rosca"><div class="rc"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9155" style="stroke:var(--linha)" pathLength="100" stroke-dasharray="100 0"/>${fat.map(x => { const p = x[1] / tot * 100, c = `<circle cx="21" cy="21" r="15.9155" pathLength="100" data-p="${p.toFixed(2)}" stroke-dashoffset="${(-ac).toFixed(2)}" style="stroke:${x[2]}"/>`; ac += p; return c; }).join('')}</svg>
+        <div class="ce"><b>${d.meses ? Math.round((f.fieis + f.frequentes) / Math.max(1, ativos) * 100) : 0}%</b><small>dos que devolvem<br>são recorrentes</small></div></div>
+        <div>${fat.map(x => `<div class="pd-faixa"><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${x[2]};margin-right:6px"></i>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div></div>
+      ${d.meses >= 6 ? `<p class="pequeno" style="margin:10px 0 0"><b style="color:var(--erro)">${d.pararam}</b> devolviam e <b>não devolveram nos últimos 3 meses</b> (${MESES[d.meses - 3]} a ${MESES[d.meses - 1]}). Vale uma visita ou um telefonema da pastoral.</p>` : ''}`;
+    quandoVisivel($('#pdRec'), () => $('#pdRec').querySelectorAll('circle[data-p]').forEach(c => requestAnimationFrame(() => c.style.strokeDasharray = c.dataset.p + ' 100')));
+    // retenção (linha)
+    const pts = d.retencao.map((v, i) => v == null ? null : [i, v]).filter(Boolean), W = 320, H = 150, x = i => 14 + i * (W - 28) / 11, y = v => H - 22 - (v - 50) / 50 * (H - 40);
+    const cam = pts.map((p, k) => (k ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(Math.max(50, p[1])).toFixed(1)).join(' ');
+    const medRet = pts.length ? Math.round(pts.reduce((s, p) => s + p[1], 0) / pts.length) : 0;
+    $('#pdFid').innerHTML = `<h2>Fidelidade mês a mês</h2><p class="sub">De quem devolveu num mês, quantos % devolveram de novo no mês seguinte.${pts.length ? ` Média de ${ano}: <b>${medRet}%</b>.` : ''}</p>
+      ${pts.length ? `<svg class="pd-linha" viewBox="0 0 ${W} ${H}">${[50, 75, 100].map(v => `<line class="gr" x1="14" x2="${W - 14}" y1="${y(v)}" y2="${y(v)}"/><text x="${W - 12}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join('')}
+        <path class="tr" d="${cam}" pathLength="1" style="stroke:var(--azul2)"/>${pts.map(p => `<circle class="pt" cx="${x(p[0])}" cy="${y(Math.max(50, p[1]))}" r="3.5" style="fill:var(--ouro)"><title>${MESES[p[0]]}: ${p[1]}%</title></circle>`).join('')}
+        ${MES3.map((m, i) => `<text x="${x(i)}" y="${H - 4}" text-anchor="middle">${m}</text>`).join('')}</svg>` : '<p class="mudo">Precisa de pelo menos 2 meses marcados.</p>'}`;
+    const ln = $('#pdFid .pd-linha'); if (ln) quandoVisivel(ln, () => requestAnimationFrame(() => ln.classList.add('ve')));
+    // virada do ano
+    $('#pdVirada').innerHTML = d.anoAnterior ? `<h2>${d.anoAnterior} → ${ano}</h2><p class="sub">${d.meses ? `Quem devolveu ao menos uma vez em ${ano}, comparado com ${d.anoAnterior}.` : `Assim que ${ano} tiver meses marcados, aparece aqui quem continuou, quem chegou e quem ainda não voltou.`}</p>
+      ${d.meses ? `<div class="pd-tres"><div style="background:var(--okbg)"><b style="color:var(--ok)" data-v="${d.continuaram}">0</b><span>continuaram</span></div><div><b style="color:var(--azul2)" data-v="${d.novosNoAno}">0</b><span>chegaram ou voltaram</span></div><div style="background:var(--errobg)"><b style="color:var(--erro)" data-v="${d.deixaram}">0</b><span>ainda não devolveram em ${ano}</span></div></div>` : ''}`
+      : `<h2>Antes de ${ano}</h2><p class="sub" style="margin:0">Não há planilha de anos anteriores no Drive para comparar.</p>`;
+    $('#pdVirada').querySelectorAll('b[data-v]').forEach(b => contarAte(b, Number(b.dataset.v)));
+  };
+  desenhaAno(padrao);
+  $('#pdAnos').querySelectorAll('button').forEach(b => b.onclick = () => { $('#pdAnos').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); desenhaAno(b.dataset.ano); });
+}
+
 // ================= PASTORAL DO DÍZIMO =================
 // A arte fica privada no Drive da pastoral; o servidor só a entrega para quem entrou com PIN.
 async function verArte(botao){
@@ -2321,16 +2443,48 @@ async function verArte(botao){
     fundo.innerHTML = `<div class="arte-caixa" role="dialog" aria-label="Cartaz dos aniversariantes">
       <img src="${url}" alt="Cartaz dos aniversariantes">
       <div class="arte-botoes"><a class="btn ouro" href="${url}" download="${esc(j.nome)}">Baixar</a>
+        <button class="btn" id="arte4">Baixar em 4 partes (mural)</button>
         ${podeCompartilhar ? '<button class="btn" id="arteComp">Compartilhar</button>' : ''}
         <button class="btn claro" id="arteFechar">Fechar</button></div>
-      <p class="pequeno mudo" style="margin:8px 0 0;text-align:center">Imagem em alta resolução, pronta para imprimir em A4 deitado.</p></div>`;
+      <p class="pequeno mudo" style="margin:8px 0 0;text-align:center">Imagem em alta resolução, pronta para imprimir em A4 deitado.</p>
+      <div id="arte4Lista" hidden></div></div>`;
     document.body.appendChild(fundo);
     const fechar = () => { fundo.remove(); URL.revokeObjectURL(url); };
     fundo.onclick = e => { if (e.target === fundo) fechar(); };
     $('#arteFechar').onclick = fechar;
     const c = $('#arteComp'); if (c) c.onclick = () => navigator.share({files: [arquivo], title: 'Cartaz dos aniversariantes'}).catch(() => {});
+    $('#arte4').onclick = () => partesMural(url, j.nome, $('#arte4Lista'), $('#arte4'));
   } catch(e){ toast(e.message); }
   botao.disabled = false; botao.textContent = txt;
+}
+
+// 27/12/2026: o mural é montado com 4 folhas A4 deitadas, 2 em cima e 2 embaixo.
+// Corta a arte em 4 quadrantes e amplia cada um para o tamanho de uma folha inteira.
+const PARTES_MURAL = [['1', 'em cima, à esquerda'], ['2', 'em cima, à direita'], ['3', 'embaixo, à esquerda'], ['4', 'embaixo, à direita']];
+async function partesMural(url, nome, caixa, botao){
+  botao.disabled = true; botao.textContent = 'Dividindo…';
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const W = img.naturalWidth, H = img.naturalHeight, w = Math.floor(W / 2), h = Math.floor(H / 2);
+    const base = String(nome || 'cartaz').replace(/\.[a-z0-9]+$/i, '');
+    const partes = [];
+    for (let i = 0; i < 4; i++) {
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const cx = cv.getContext('2d'); cx.imageSmoothingQuality = 'high';
+      cx.drawImage(img, (i % 2) * w, Math.floor(i / 2) * h, w, h, 0, 0, W, H);
+      const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.93));
+      partes.push({blob, link: URL.createObjectURL(blob), arq: `${base}_parte${i + 1}.jpg`});
+    }
+    caixa.hidden = false;
+    caixa.innerHTML = `<p class="pequeno" style="margin:12px 0 6px;text-align:center"><b>Monte assim:</b> folhas 1 e 2 em cima, 3 e 4 embaixo. Imprima cada uma em A4 deitado, sem margem se a impressora permitir.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${partes.map((p, i) => `<a href="${p.link}" download="${esc(p.arq)}" style="text-decoration:none;color:inherit;text-align:center">
+        <img src="${p.link}" alt="Parte ${i + 1}" style="width:100%;border-radius:8px;border:1px solid var(--linha)"><span class="pequeno"><b>Parte ${PARTES_MURAL[i][0]}</b> · ${PARTES_MURAL[i][1]}<br>⬇️ Baixar</span></a>`).join('')}</div>
+      <div class="arte-botoes"><button class="btn ouro" id="arte4Todas">Baixar as 4</button>${navigator.canShare && navigator.canShare({files: [new File([partes[0].blob], partes[0].arq, {type: 'image/jpeg'})]}) ? '<button class="btn" id="arte4Comp">Compartilhar as 4</button>' : ''}</div>`;
+    $('#arte4Todas').onclick = async () => { for (const p of partes) { const a = document.createElement('a'); a.href = p.link; a.download = p.arq; document.body.appendChild(a); a.click(); a.remove(); await new Promise(r => setTimeout(r, 400)); } };
+    const cp = $('#arte4Comp'); if (cp) cp.onclick = () => navigator.share({files: partes.map(p => new File([p.blob], p.arq, {type: 'image/jpeg'})), title: 'Cartaz em 4 partes'}).catch(() => {});
+    botao.textContent = '4 partes prontas';
+    caixa.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  } catch(e){ toast('Não consegui dividir a arte'); botao.disabled = false; botao.textContent = 'Baixar em 4 partes (mural)'; }
 }
 
 const cores = ['#FFF3A6','#FFD9E1','#D7F0FF','#DDF5D3','#FFE3C2','#EADCFF'];
@@ -2345,6 +2499,7 @@ async function telaPastoral(){
   topo('Acesso restrito','Pastoral do Dízimo');
   const agora = hoje(); const padrao = agora.getDate() >= 15 ? somaDias(new Date(agora.getFullYear(), agora.getMonth()+1, 1), 0) : agora;
   app.innerHTML = `<section class="tela">
+    ${PAINEL_LIGADO && ['padre', 'master'].includes(sessao.papel) ? `<button class="grande largo" style="width:100%;margin-bottom:16px" onclick="location.hash='painel'"><div class="ic">📊</div><div><b>Painel do Dízimo</b><span>Evolução por mês e ano, dizimistas e recorrência</span></div></button>` : ''}
     <div id="avisos"></div>
     <div class="mural"><h2>📌 Mural</h2><div class="notas" id="notas"><div class="vazio">Carregando recados…</div></div>
       <form class="nota-nova" id="fn"><b>Deixar um recado</b>
