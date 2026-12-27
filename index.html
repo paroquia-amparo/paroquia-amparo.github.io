@@ -1734,13 +1734,13 @@ async function avisoCadastros(caixa){
         <span>🎂 ${esc(String(c.nascimento).split('-').reverse().slice(0, 2).join('/'))}${c.cep ? ' · CEP ' + esc(c.cep) : ''}</span>
         <span>${esc(c.endereco)}</span><small>cadastrado em ${new Date(c.data).toLocaleDateString('pt-BR')}${c.numero ? ' · nº ' + esc(c.numero) + ' na planilha' : ''}</small>
         ${c.situacao === 'ja_cadastrado' ? `<span style="font-weight:800;color:#9B2C2C">Esse nome já estava na planilha (nº ${esc(c.numero)}). Não foi criada outra linha: confira se é a mesma pessoa.</span>` : ''}
-        ${c.visto ? '' : `<button class="btn" data-cadok="${esc(c.id)}" style="margin-top:6px">OK</button>`}</div>`).join('')}</div>` : ''}
+        <button class="btn" data-cadok="${esc(c.id)}" style="margin-top:6px" title="Já está na planilha: tirar da lista">OK</button></div>`).join('')}</div>` : ''}
       <p class="pequeno" style="margin:6px 0 0"><button class="link" id="avTodos">${abrir === 'todos' ? 'Esconder cadastros' : 'Ver todos os cadastros pelo app (' + lista.length + ')'}</button></p>`;
     const a = $('#avAbrir'); if (a) a.onclick = () => desenha(abrir ? false : 'novos');
     $('#avTodos').onclick = () => desenha(abrir === 'todos' ? false : 'todos');
     // 27/12/2026: OK por pessoa (pedido do Ramon): a pessoa já está na planilha; o nome sai da lista de novos
     caixa.querySelectorAll('[data-cadok]').forEach(b => b.onclick = async () => { if (b.disabled) return; b.disabled = true;
-      try { lista = (await servidor('cadastroOk', {id: b.dataset.cadok})).cadastros; desenha(lista.some(c => !c.visto) ? abrir : false); toast('OK, cadastro conferido'); }
+      try { lista = (await servidor('cadastroOk', {id: b.dataset.cadok})).cadastros; desenha(lista.length ? abrir : false); toast('OK, cadastro conferido'); }
       catch(e){ toast(e.message); b.disabled = false; } });
   };
   desenha(false);
